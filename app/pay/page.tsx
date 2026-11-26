@@ -67,7 +67,10 @@ export default async function PayPage({ searchParams }: { searchParams: Promise<
                     </div>
                 )
                 : paymentOrder.payDirection == "qrcode" ? (
-                    <QRCodeSVG value={paymentOrder.bill} />
+                    <div style={{ marginTop: "0.25rem" }}>
+                        <QRCodeSVG value={paymentOrder.bill} />
+                        <NavigateButton href={paymentOrder.bill} buttonText="或尝试点此支付" buttonColor="primary"/>
+                    </div>
                 )
                 : <p>不知为何我们现在无法给您支付指示，但您可以将以下信息提供给工作人员：<br/>{JSON.stringify(paymentOrder)}</p>}
             </div>

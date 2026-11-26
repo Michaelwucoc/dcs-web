@@ -51,5 +51,7 @@ next-env.d.ts
 profiles/staffs.json
 profiles/announcements.json
 profiles/goods.json
+profiles/pricingv2.json
+profiles/consoles.json
 
 public/goodspics/
