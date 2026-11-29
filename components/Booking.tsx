@@ -1,7 +1,6 @@
 'use client';
 import { useState } from "react";
 import UserOneline from "@/components/UserOneline";
-import type { User } from "@/generated/prisma/client";
 import SvgIcon from "@/components/SvgIcon";
 import { formatFLTToMinutes, formatRelativeFLTToMinutes } from "@/lib/datetime";
 
@@ -68,7 +67,15 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
     );
 }
 
-export function BookingSummaryCard({ booking, users, consoleDesc }: { booking: Booking, users: { user: User }[], consoleDesc: string }) {
+type BookingUserLine = {
+    id: number;
+    username: string | null;
+    nickname: string;
+    role: string;
+    chargeMultiplier: number;
+}
+
+export function BookingSummaryCard({ booking, users, consoleDesc }: { booking: Booking, users: { user: BookingUserLine }[], consoleDesc: string }) {
     return (
         <div className="windowlike master-width">
             <h5>{consoleDesc} {users.length}人</h5>

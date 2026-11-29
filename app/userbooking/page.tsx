@@ -11,10 +11,16 @@ export default async function BookingPage() {
                 gt: new Date()
             }
         },
-        include: {
+        select: {
+            id: true,
+            startTime: true,
+            endTime: true,
+            console: true,
             users: {
-                include: {
-                    user: true
+                select: {
+                    user: {
+                        select: { id: true, username: true, nickname: true, role: true, chargeMultiplier: true }
+                    }
                 }
             }
         }

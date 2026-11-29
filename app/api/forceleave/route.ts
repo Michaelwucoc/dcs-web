@@ -10,6 +10,9 @@ export async function POST(request: Request) {
     }
 
     const { userId } = await request.json();
-    await completeVisit(userId);
+    const settled = await completeVisit(Number(userId));
+    if (!settled) {
+        return Response.json({ success: false, error: messages.e400_notInVenue }, { status: 400 });
+    }
     return Response.json({ success: true });
 }

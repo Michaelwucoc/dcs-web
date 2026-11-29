@@ -10,17 +10,24 @@ export default async function OutstandingUsersPage() {
             },
         }, orderBy: {
             balance: "asc",
-        }, include: {
-            visits: true,
+        }, select: {
+            id: true,
+            username: true,
+            nickname: true,
+            balance: true,
+            chargeMultiplier: true,
+            visits: {
+                select: { enteredAt: true, leftAt: true, charge: true }
+            },
         }
     });
     const userDigests = outstandingUsers.map((user) => {
         const lastVisit = user.visits.sort((a, b) => (!(b.leftAt) ? 0 : b.leftAt.getTime()) - (!(a.leftAt) ? 0 : a.leftAt.getTime()))[0];
         return {
             ...user,
-            enteredAt: lastVisit.enteredAt,
-            leftAt: lastVisit.leftAt,
-            charge: lastVisit.charge ?? 0,
+            enteredAt: lastVisit?.enteredAt ?? new Date(0),
+            leftAt: lastVisit?.leftAt ?? null,
+            charge: lastVisit?.charge ?? 0,
         };
     });
     const indicateNemo = userDigests.length === 0 ? "当前没有欠费用户。" : "";

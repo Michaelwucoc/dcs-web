@@ -13,6 +13,9 @@ export async function POST(request: Request) {
         return Response.json({ success: false, error: messages.e400_notInVenue }, { status: 400 });
     }
 
-    await completeVisit(user.id);
+    const settled = await completeVisit(user.id);
+    if (!settled) {
+        return Response.json({ success: false, error: messages.e400_notInVenue }, { status: 400 });
+    }
     return Response.json({ success: true });
 }

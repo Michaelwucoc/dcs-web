@@ -22,23 +22,32 @@ export async function POST(request: Request) {
         return Response.json({ success: false, error: messages.e402_enter }, { status: 402 });
     }
 
-    await prisma.$transaction(async (tx) => {
-        const currentVisit = await tx.visit.findFirst({
-            where: { 
-                userId: user.id,
-                leftAt: null },
-            orderBy: { enteredAt: "desc" }
+    try {
+        const entered = await prisma.$transaction(async (tx) => {
+            const currentVisit = await tx.visit.findFirst({
+                where: {
+                    userId: user.id,
+                    leftAt: null },
+                orderBy: { enteredAt: "desc" }
+            });
+            if (currentVisit) return false;
+            await tx.visit.create({
+                data: {
+                    userId: user.id,
+                    enteredAt: new Date(),
+                    token: bytesToBase260(crypto.randomBytes(16), true),
+                },
+            });
+            return true;
         });
-        if (currentVisit) {
-            throw new Error(messages.e400_alreadyInVenue);
+        if (!entered) {
+            return Response.json({ success: false, error: messages.e400_alreadyInVenue }, { status: 400 });
         }
-        await tx.visit.create({
-            data: {
-                userId: user.id,
-                enteredAt: new Date(),
-                token: bytesToBase260(crypto.randomBytes(16), true),
-            },
-        });
-    });
+    } catch (error: any) {
+        if (error?.code === "P2002") {
+            return Response.json({ success: false, error: messages.e400_alreadyInVenue }, { status: 400 });
+        }
+        throw error;
+    }
     return Response.json({ success: true });
 }

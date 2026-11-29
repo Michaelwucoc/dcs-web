@@ -48,18 +48,31 @@ export async function getInVenueCount() {
 }
 
 type InVenueUser = {
-    user: User;
-    visit: Visit | null;
-    booking: Booking | null;
+    user: Pick<User, "id" | "username" | "nickname" | "role" | "chargeMultiplier" | "balance">;
+    visit: Pick<Visit, "id" | "enteredAt"> | null;
+    booking: Pick<Booking, "id" | "startTime" | "endTime" | "console"> | null;
 }
+
+const inVenueUserSelect = {
+    id: true,
+    username: true,
+    nickname: true,
+    role: true,
+    chargeMultiplier: true,
+    balance: true,
+} as const;
 
 export async function getInVenueList(): Promise<InVenueUser[]> {
     const currentUnbookedVisits = await prisma.visit.findMany({
         where: {
             leftAt: null
         },
-        include: {
-            user: true
+        select: {
+            id: true,
+            enteredAt: true,
+            user: {
+                select: inVenueUserSelect
+            }
         }
     });
     const currentBookings = await prisma.booking.findMany({
@@ -71,10 +84,16 @@ export async function getInVenueList(): Promise<InVenueUser[]> {
                 lt: new Date()
             }
         },
-        include: {
+        select: {
+            id: true,
+            startTime: true,
+            endTime: true,
+            console: true,
             users: {
-                include: {
-                    user: true
+                select: {
+                    user: {
+                        select: inVenueUserSelect
+                    }
                 }
             }
         }

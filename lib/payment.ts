@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { randomBytes } from "@/lib/base260";
 import crypto from "crypto";
 
-function makeSign(
+export function makeSign(
     params: Record<string, string>
 ) {
     const signingString = Object.entries(params)

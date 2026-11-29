@@ -29,9 +29,9 @@ export async function getLastVisitDuration(userID: number) {
     return lastVisit.leftAt.getTime() - lastVisit.enteredAt.getTime();
 }
 
-export async function completeVisit(userId: number) {
+export async function completeVisit(userId: number): Promise<boolean> {
     const currentPricing = await loadCurrentPricingv2();
-    await prisma.$transaction(async (tx) => {
+    const settled = await prisma.$transaction(async (tx) => {
         const visit = await tx.visit.findFirst({
             where: {
                 userId: userId,
@@ -42,34 +42,41 @@ export async function completeVisit(userId: number) {
                 user: true
             }
         })
-        if (!visit) throw new Error("No open visit found");
-        
+        if (!visit) return false;
+
         const leftAt = new Date();
         const userPassMultiplier = await getUserPassMultiplier(userId);
-        const charge = calculateCharge(visit.enteredAt, leftAt, currentPricing.rater).total * (Math.abs(visit.user.chargeMultiplier) ?? 1) * userPassMultiplier;
+        const charge = Math.round(calculateCharge(visit.enteredAt, leftAt, currentPricing.rater).total * (Math.abs(visit.user.chargeMultiplier) ?? 1) * userPassMultiplier);
 
         const bonusChange = -Math.min(charge, visit.user.bonusBalance);
         const cashChange = -(charge + bonusChange);
 
-        await tx.visit.update({
+        const claim = await tx.visit.updateMany({
             where: {
                 id: visit.id,
+                leftAt: null,
             },
             data: {
                 leftAt: leftAt,
                 charge: charge,
-                ledgerEntry: {
-                    create: {
-                        userId: userId,
-                        cashChange: cashChange,
-                        bonusChange: bonusChange,
-                        note: "离店扣费",
-                        type: LedgerEntryType.VISIT_CHARGE
-                    }
-                }
             },
         });
-        
+        if (claim.count === 0) return false;
+
+        await tx.ledger.create({
+            data: {
+                userId: userId,
+                cashChange: cashChange,
+                bonusChange: bonusChange,
+                note: "离店扣费",
+                type: LedgerEntryType.VISIT_CHARGE,
+                visitId: visit.id,
+            },
+        });
+        return true;
     });
-    await updateBalanceCache(userId);
+    if (settled) {
+        await updateBalanceCache(userId);
+    }
+    return settled;
 }

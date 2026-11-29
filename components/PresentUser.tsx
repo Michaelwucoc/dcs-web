@@ -4,14 +4,25 @@ import UserOneline from "./UserOneline";
 import { formatMoneyFen } from "@/lib/money";
 import { formatRelativeFLTToMinutes } from "@/lib/datetime";
 import SvgIcon from "./SvgIcon";
-import type { User, Booking, Visit } from "@/generated/prisma/client"
+type PresentUserData = {
+    id: number;
+    username: string | null;
+    nickname: string;
+    role: string;
+    chargeMultiplier: number;
+    balance: number;
+}
+
+type VisitData = { id: number; enteredAt: Date }
+
+type BookingData = { id: number; startTime: Date; endTime: Date; console: string }
 
 export default function PresentUser({ user, visit, booking, manageView, antcpCharge, bookedConsoleDesc, }: { 
-    user: User,
-    visit: Visit | null,
+    user: PresentUserData,
+    visit: VisitData | null,
     manageView: boolean,
     antcpCharge?: number,
-    booking: Booking | null,
+    booking: BookingData | null,
     bookedConsoleDesc: string | null
 }) {
     const [leaveButtonState, setLeaveButtonState] = useState<"avail" | "done">("avail");

@@ -9,7 +9,7 @@ export default async function Page() {
     return (
         <main>
             <h2>购买几何特调</h2>
-            <BuyDrinkButton user={user} />
+            <BuyDrinkButton user={{ id: user.id }} />
             <h2>所持券码</h2>
             {coupons.map((coupon) => (
                 <div className="windowlike master-width" key={coupon.id}>
