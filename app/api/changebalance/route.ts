@@ -8,7 +8,13 @@ export async function POST(request: Request) {
         return Response.json({ success: false, message: messages.e403_requireStaff }, { status: 403 });
     }
     const { userId, cashDelta, bonusDelta, note } = await request.json();
-    if (cashDelta || 0 != 0) {
+    if (!Number.isInteger(userId) || userId <= 0 || !Number.isInteger(cashDelta) || !Number.isInteger(bonusDelta)) {
+        return Response.json({ success: false, message: messages.e400 }, { status: 400 });
+    }
+    if (typeof note !== "string" || note.length > 200) {
+        return Response.json({ success: false, message: messages.e400 }, { status: 400 });
+    }
+    if (cashDelta !== 0) {
         const admin = await requireAdmin();
         if (!admin) {
             return Response.json({ success: false, message: messages.e403_requireAdmin }, { status: 403 });
