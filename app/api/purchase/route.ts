@@ -22,11 +22,14 @@ export async function POST(request: Request) {
         return Response.json({ error: messages.e404_goods }, { status: 404 });
     }
     const total = Math.round((goods.price ?? 0) * amount);
+    if (!Number.isSafeInteger(total) || Math.abs(total) > 2147483647) {
+        return Response.json({ error: messages.e400 }, { status: 400 });
+    }
     try {
         await prisma.$transaction(async (tx) => {
-            // 原子扣款：余额不足时不会更新任何行
+            // 原子扣款：余额不足时不会更新任何行；负价商品是加款，不需要余额门槛
             const res = await tx.user.updateMany({
-                where: total === 0 ? { id: userId } : { id: userId, cashBalance: { gte: total } },
+                where: total > 0 ? { id: userId, cashBalance: { gte: total } } : { id: userId },
                 data: { cashBalance: { decrement: total } },
             });
             if (res.count === 0) {

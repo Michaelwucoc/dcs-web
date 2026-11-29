@@ -17,6 +17,15 @@ export async function POST(request: Request) {
     }
     const currentGoods: Goods[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'profiles', 'goods.json'), 'utf-8'));
     const { name, dispName, price } = await request.json();
+    if (typeof name !== 'string' || !name.trim() || name.length > 64) {
+        return Response.json({ error: messages.e400 }, { status: 400 });
+    }
+    if (typeof dispName !== 'string' || !dispName || dispName.length > 100) {
+        return Response.json({ error: messages.e400 }, { status: 400 });
+    }
+    if (!Number.isInteger(price) || Math.abs(price) > 2147483647) {
+        return Response.json({ error: messages.e400 }, { status: 400 });
+    }
     if (currentGoods.some(good => good.name === name)) {
         return Response.json({ error: messages.e400_goodsExists }, { status: 400 });
     }

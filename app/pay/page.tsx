@@ -58,7 +58,7 @@ export default async function PayPage({ searchParams }: { searchParams: Promise<
 
                 <h3>实际需付金额</h3>
                 <div className="info-value" style={{ fontSize: "2rem", textAlign: "center" }}>
-                    &#xa5;{paymentOrder.amountWcms}
+                    &#xa5;{paymentOrder.amountWcms ?? (paymentOrder.amount / 100).toFixed(2)}
                 </div>
                 也请尽快支付。金额不一致或支付超时都会导致无法自动到账。
                 { paymentOrder.payDirection == "url" ? (
