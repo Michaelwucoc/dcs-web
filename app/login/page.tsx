@@ -1,14 +1,29 @@
 "use client";
 import { messages } from "@/lib/messages";
 import Link from "next/dist/client/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function Login() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
-
+    const [captcha, setCaptcha] = useState<{
+            id: string;
+            svg: string;
+        } | null>(null);
+        const [captchaAnswer, setCaptchaAnswer] = useState("");
+        async function fetchCaptcha() {
+            const response = await fetch("/api/captcha");
+            const data = await response.json();
+            setCaptcha({
+                id: data.id,
+                svg: data.svg
+            });
+        }
+        useEffect(() => {
+            fetchCaptcha();
+        }, []);
     const router = useRouter();
 
     async function handleSubmit(e: React.FormEvent) {
@@ -23,6 +38,8 @@ export default function Login() {
             body: JSON.stringify({
                 username,
                 password,
+                captchaId: captcha?.id,
+                captchaAnswer,
             }),
         });
 
@@ -52,7 +69,21 @@ export default function Login() {
                     onChange={(e) => setPassword(e.target.value)}
                     className="long-input info-input"
                 /></div>
-
+                <div><label className="info-label">验证码</label><br/>
+                    {captcha && <div style={{ justifyContent: "center", display: "flex" }}>
+                        <img 
+                            src={`data:image/svg+xml;utf8,${encodeURIComponent(captcha.svg)}`} 
+                            alt="captcha"
+                            onClick={fetchCaptcha}
+                            style={{ cursor: "pointer" }}
+                        />
+                    </div>}
+                    <input
+                        className="long-input info-input"
+                        type="text"
+                        value={captchaAnswer}
+                        onChange={(e) => setCaptchaAnswer(e.target.value)}
+                /></div>
                 <button type="submit" className="primary">登录</button>
                 {error && <p className="error">{error}</p>}
             </form>

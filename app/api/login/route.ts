@@ -3,9 +3,15 @@ import { prisma } from "@/lib/prisma";
 import { authenticateUser } from "@/lib/auth";
 import crypto from "crypto";
 import { messages } from "@/lib/messages";
+import { verifyCaptcha } from "@/lib/captcha";
 
 export async function POST(request: Request) {
     const body = await request.json();
+
+    const captchaValid = await verifyCaptcha(body.captchaId, body.captchaAnswer);
+    if (!captchaValid) {
+        return NextResponse.json({ success: false, error: messages.e400_captcha }, { status: 400 });
+    }
 
     const user = await authenticateUser(body.username, body.password);
 

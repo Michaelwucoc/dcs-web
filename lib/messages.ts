@@ -28,6 +28,8 @@ export const messages = {
         "缺少必要参数",
     e400_user:
         "用户信息错误",
+    e400_captcha:
+        "验证码错误或已过期",
     e400:
         "请求参数错误",
 

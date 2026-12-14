@@ -1,9 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { messages } from "@/lib/messages";
 import argon2 from "argon2";
+import { verifyCaptcha } from "@/lib/captcha";
 
 export async function POST(request: Request) {
-    const { username, password, nickname } = await request.json();
+    const { username, password, nickname, captchaId, captchaAnswer } = await request.json();
 
     if (!validateUsername(username)) {
         return Response.json(
@@ -15,6 +16,14 @@ export async function POST(request: Request) {
     if (typeof password !== "string" || password.length < 6) {
         return Response.json(
             { success: false, error: messages.e400_regPassword },
+            { status: 400 }
+        );
+    }
+
+    const captchaValid = await verifyCaptcha(captchaId, captchaAnswer);
+    if (!captchaValid) {
+        return Response.json(
+            { success: false, error: messages.e400_captcha },
             { status: 400 }
         );
     }
@@ -37,6 +46,12 @@ export async function POST(request: Request) {
             createdAt: new Date(),
         },
     });
+
+    if (!user)
+        return Response.json(
+            { success: false, error: messages.e500 },
+            { status: 500 }
+        );
 
     return Response.json(
         { success: true },

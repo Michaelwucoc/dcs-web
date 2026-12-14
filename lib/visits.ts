@@ -84,7 +84,6 @@ export async function completeVisit(userId: number) {
     });
     let charge = 0;
     if (!user) throw new Error(messages.e400_user);
-    const inVenueCount = await getInVenueCount();
     await prisma.$transaction(async (tx) => {
         const visit = await tx.visit.findFirst({
             where: {
@@ -125,6 +124,7 @@ export async function completeVisit(userId: number) {
         });
     });
     await updateBalanceCache(userId);
+    const inVenueCount = await getInVenueCount();
     await prisma.feed.create({
         data: {
             category: "VISIT",

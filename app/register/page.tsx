@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/dist/client/link";
 
@@ -11,6 +11,22 @@ export default function Register() {
     const [password2, setPassword2] = useState(""); 
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
+    const [captcha, setCaptcha] = useState<{
+        id: string;
+        svg: string;
+    } | null>(null);
+    const [captchaAnswer, setCaptchaAnswer] = useState("");
+    async function fetchCaptcha() {
+        const response = await fetch("/api/captcha");
+        const data = await response.json();
+        setCaptcha({
+            id: data.id,
+            svg: data.svg
+        });
+    }
+    useEffect(() => {
+        fetchCaptcha();
+    }, []);
 
     const router = useRouter();
 
@@ -31,6 +47,8 @@ export default function Register() {
                 username,
                 password,
                 nickname,
+                captchaId: captcha?.id,
+                captchaAnswer,
             }),
         });
 
@@ -80,7 +98,21 @@ export default function Register() {
                         value={password2}
                         onChange={(e) => setPassword2(e.target.value)}
                 /></div>
-                
+                <div><label className="info-label">验证码</label><br/>
+                    {captcha && <div style={{ justifyContent: "center", display: "flex" }}>
+                        <img 
+                            src={`data:image/svg+xml;utf8,${encodeURIComponent(captcha.svg)}`} 
+                            alt="captcha"
+                            onClick={fetchCaptcha}
+                            style={{ cursor: "pointer" }}
+                        />
+                    </div>}
+                    <input
+                        className="long-input info-input"
+                        type="text"
+                        value={captchaAnswer}
+                        onChange={(e) => setCaptchaAnswer(e.target.value)}
+                /></div>
                 <div onClick={handleSubmit} className="Button primary">注册</div>
                 <p className="error">{error}</p>
                 <p className="success">{message}</p>

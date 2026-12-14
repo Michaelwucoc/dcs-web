@@ -203,3 +203,10 @@ model Feed {
   createdAt DateTime @default(now())
   payload Json
 }
+
+model Captcha {
+  id String @id @default(uuid())
+  answer String
+  expires DateTime
+  @@index([expires])
+}
