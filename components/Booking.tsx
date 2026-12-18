@@ -3,7 +3,7 @@ import { useState } from "react";
 import UserOneline from "@/components/UserOneline";
 import type { User } from "@/generated/prisma/client";
 import { formatFLTToMinutes, formatRelativeFLTToMinutes } from "@/lib/datetime";
-import DatetimeInput from "@/components/DatetimeInput";
+import DatetimeSelect from "@/components/DatetimeSelect";
 
 type Booking = {
     id: number;
@@ -49,12 +49,12 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
     return (
         <div className="windowlike master-width">
             <h3>新建包机场事件</h3>
-            <div style={{ display: "grid", columnGap: "1rem", gridTemplateColumns: "1fr 3fr", alignItems: "baseline" }}>
-                <label className="info-label">开始时间</label><DatetimeInput value={startTime} onChange={(value) => setStartTime(value)} />
-            </div>
-            <div style={{ display: "grid", columnGap: "1rem", gridTemplateColumns: "1fr 3fr", alignItems: "baseline" }}>
-                <label className="info-label">结束时间</label><DatetimeInput value={endTime} onChange={(value) => setEndTime(value)} />
-            </div>
+            <label><span className="info-label">开始时间</span>
+                <DatetimeSelect onChange={(value) => setStartTime(value.getTime())} />
+            </label>
+            <label><span className="info-label">结束时间</span>
+                <DatetimeSelect onChange={(value) => setEndTime(value.getTime())} />
+            </label>
             <div style={{ display: "grid", columnGap: "1rem", gridTemplateColumns: "1fr 3fr", alignItems: "baseline", marginTop: "0.5rem" }}>
                 <label className="info-label">机台</label>
                 <select className="info-input" value={console} onChange={(e) => setConsole(e.target.value)}>

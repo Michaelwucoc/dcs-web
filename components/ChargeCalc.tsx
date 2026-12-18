@@ -3,6 +3,7 @@ import { useState } from "react";
 import { formatMoneyFen } from "@/lib/money";
 import { calculateCharge } from "@/lib/pricingv2";
 import DatetimeInput from "@/components/DatetimeInput";
+import DatetimeSelect from "@/components/DatetimeSelect";
 import rater from "@/profiles/ratev2/normal";
 
 export default function ChargeCalc() {
@@ -15,21 +16,15 @@ export default function ChargeCalc() {
     }
     
     return (<>
-        <div className="windowlike generic-vert-grid"><h3>输入时间</h3>
-            <div><label><span className="info-label">进店</span><br/>
-                <DatetimeInput 
-                    value={enterTime || 0} 
-                    onChange={(value) => setEnterTime(value)} 
-                />
-            </label></div>
-            <div><label><span className="info-label">离店</span><br/>
-                <DatetimeInput 
-                    value={leaveTime || 0} 
-                    onChange={(value) => setLeaveTime(value)} 
-                />
-            </label></div>
+        <div className="windowlike master-width generic-vert-grid"><h3>输入时间</h3>
+            <label><span className="info-label">进店</span>
+            <DatetimeSelect defaultValue={enterTime} onChange={(value) => setEnterTime(value.getTime())} />
+            </label>
+            <label><span className="info-label">离店</span>
+            <DatetimeSelect defaultValue={leaveTime} onChange={(value) => setLeaveTime(value.getTime())} />
+            </label>
         </div>
-        <div className="master-width windowlike"><h3>结果</h3>
+        <div className="windowlike master-width"><h3>结果</h3>
             价格: <br/>
             <span className="info-value">{price ? formatMoneyFen(price.total) : "未计算"}</span><br/>
             价格明细: <br/>

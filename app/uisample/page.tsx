@@ -1,3 +1,5 @@
+import DatetimeSelect from '@/components/DatetimeSelect';
+
 export default function Home() {
     return (
         <main>
@@ -25,6 +27,9 @@ export default function Home() {
                     <div className="Button accept">可以</div>
                     <div className="Button decline">不！！行！！</div>
                 </div>
+            </div>
+            <div className="invwindow master-width">
+                <DatetimeSelect />
             </div>
         </main>
     );
