@@ -48,7 +48,6 @@ body {
     var(--font-latin),
     sans-serif;
 }
-
 input,
 textarea,
 select,
@@ -66,15 +65,8 @@ main {
   position: relative;
   
   width: 30rem;
-  min-height: 48rem;
-  background: var(--background);
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), 
-    url('/images/bg2.webp');
-  background-position: center center;
-  background-repeat: repeat;
-  background-size: 30rem auto;
-  background-attachment: scroll;
+  min-height: max(48rem, 100vh);
+  background: url("/images/bg.png") center / cover no-repeat;
 
   display: flex;
   flex-direction: column;
@@ -90,7 +82,7 @@ button,
   font-weight: bold;
   font-size: 1rem;
   margin: 0;
-  border: var(--border-width) solid var(--color-action);
+  border: var(--border-width) solid transparent;
   border-radius: var(--default-border-radius);
   justify-content: center;
   box-sizing: border-box;
@@ -110,7 +102,7 @@ button,
   font-weight: bold;
   font-size: 1rem;
   margin: 0;
-  border: var(--border-width) solid var(--color-action);
+  border: var(--border-width) solid transparent;
   border-radius: var(--default-border-radius);
   display: flex;
   justify-content: center;
@@ -124,7 +116,7 @@ button,
   box-shadow: var(--shadow);
 }
 
-.action1  { border: var(--border-width) solid var(--color-action);   background-color: var(--half-white);            color: var(--color-action); }
+.action1  { border: var(--border-width) solid transparent;   background-color: var(--half-white);            color: var(--color-action); }
 .prepare  { border: var(--border-width) solid var(--cnt-blue1); background-color: var(--color-disabled); color: white; cursor: not-allowed; box-shadow: none; }
 .action2  { border: var(--border-width) solid transparent;           background-color: var(--color-action);    color: var(--color-back); }
 .escape   { border: var(--border-width) solid transparent;           background-color: var(--color-back);    color: var(--color-prime); }
@@ -213,11 +205,12 @@ textarea {
 
 .windowlike {
   padding: var(--default-padding);
-  border: var(--border-width) solid var(--color-frame);
-  margin: var(--default-margin);
+  /*border: var(--border-width) solid var(--color-frame);*/
   border-radius: var(--default-border-radius);
+  margin: var(--default-margin);
 
-  backdrop-filter: blur(0.1rem);
+  background: var(--half-white);
+  /*backdrop-filter: blur(0.1rem);*/
   box-shadow: var(--shadow);
 }
 .invwindow {
