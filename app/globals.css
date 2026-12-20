@@ -6,15 +6,14 @@
   --cnt-blue3: #56a;
   --cnt-blue2: #78c;
   --cnt-blue1: #9ae;
-
   
   --graphite: #444;
   --background: #fff;
-  --half-white: #fffc;
+  --half-white: #fff6;
   --color-action: var(--cnt-blue3);
   --color-frame: var(--cnt-blue1);
   --color-status: var(--cnt-blue2);
-  --color-back: var(--cnt-yellow);
+  --color-back: #fe0;
   --color-prime: var(--cnt-orange);
   --color-success: #090;
   --color-success-bright: #8e8;
@@ -27,8 +26,9 @@
   accent-color: var(--cnt-orange);
   --half-white: rgba(255, 255, 255, 0.6);
   --color-shadow: #2224;
-  --shadow: 0.05rem 0.1rem var(--color-shadow);
-  --revshadow: -0.05rem -0.1rem var(--color-shadow);
+
+  --shadow: 0.08rem 0.125rem var(--color-shadow);
+  --button-shadow: 0.063rem 0.1rem var(--color-shadow);
 
   --border-width: 0.16rem;
   --default-margin: 0.25rem;
@@ -77,8 +77,7 @@ main {
   margin-inline: auto;
 }
 
-button,
-.Button {
+button, .Button, .Button-inline {
   font-weight: bold;
   font-size: 1rem;
   margin: 0;
@@ -86,50 +85,40 @@ button,
   border-radius: var(--default-border-radius);
   justify-content: center;
   box-sizing: border-box;
-  align-self: center;
-  width: 100%;
-
   display: flex;
-  padding: var(--button-padding);
-  background-color: var(--half-white);
-  color: var(--color-action);
   cursor: pointer;
+  box-shadow: var(--button-shadow);
+  border: var(--border-width) solid transparent;
 
-  box-shadow: var(--shadow);
+  /* Color also applies for action1, the default button type */
+  background-color: #fff3;
+  backdrop-filter: blur(0.1rem);
+  color: var(--color-action);
+}
+
+button, .Button {
+  align-self: center;
+  padding: var(--button-padding);
+  width: 100%;
 }
 
 .Button-inline {
-  font-weight: bold;
-  font-size: 1rem;
-  margin: 0;
-  border: var(--border-width) solid transparent;
-  border-radius: var(--default-border-radius);
-  display: flex;
-  justify-content: center;
-  box-sizing: border-box;
-  
   padding: 0;
-  background-color: var(--half-white);
-  color: var(--color-action);
-  cursor: pointer;
-
-  box-shadow: var(--shadow);
 }
 
-.action1  { border: var(--border-width) solid transparent;   background-color: var(--half-white);            color: var(--color-action); }
-.prepare  { border: var(--border-width) solid var(--cnt-blue1); background-color: var(--color-disabled); color: white; cursor: not-allowed; box-shadow: none; }
-.action2  { border: var(--border-width) solid transparent;           background-color: var(--color-action);    color: var(--color-back); }
-.escape   { border: var(--border-width) solid transparent;           background-color: var(--color-back);    color: var(--color-prime); }
-.escape2  { border: var(--border-width) solid var(--color-action);   background-color: var(--color-back);    color: var(--color-action); }
+.prepare  { border: var(--cnt-blue1); background-color: var(--color-disabled); color: white; cursor: not-allowed; box-shadow: none; }
+.action2  { background-color: rgb(from var(--color-action) r g b / 0.6);    color: var(--color-back); }
+.escape   { background-color: rgb(from var(--color-back) r g b / 0.6); color: var(--color-prime); }
+.escape2  { background-color: rgb(from var(--color-back) r g b / 0.6);    color: var(--color-action); }
 
-.primary  { border: var(--border-width) solid transparent;           background-color: var(--color-prime);     color: white; }
-.disabled { border: var(--border-width) solid transparent;           background-color: var(--color-disabled);  color: white; cursor: not-allowed; box-shadow: none; }
-.danger   { border: var(--border-width) solid var(--color-error);    background-color: var(--color-error);     color: white; }
-.accept   { border: var(--border-width) solid var(--color-success);  background-color: var(--half-white);            color: var(--color-success); }
-.decline  { border: var(--border-width) solid var(--color-error);    background-color: var(--half-white);            color: var(--color-error); }
+.primary  { background-color: rgb(from var(--color-prime) r g b / 0.6);     color: white; }
+.disabled { background-color: rgb(from var(--color-disabled) r g b / 0.8);  color: white; cursor: not-allowed; box-shadow: none; }
+.danger   { background-color: rgb(from var(--color-error) r g b / 0.6);     color: white; }
+.accept   { color: var(--color-success); }
+.decline  { color: var(--color-error); }
 
-.alipay   { border: var(--border-width) solid transparent;           background-color: var(--color-alipay);    color: white; }
-.wechat   { border: var(--border-width) solid transparent;           background-color: var(--color-wechat);    color: white; }
+.alipay   { background-color: var(--color-alipay);    color: white; }
+.wechat   { background-color: var(--color-wechat);    color: white; }
 
 .playerNavigation .Button {
   padding: 0;
@@ -203,22 +192,25 @@ textarea {
   width: 28rem;
 }
 
-.windowlike {
+
+.windowlike, .invwindow, .glasswindow {
   padding: var(--default-padding);
-  /*border: var(--border-width) solid var(--color-frame);*/
   border-radius: var(--default-border-radius);
   margin: var(--default-margin);
-
-  background: var(--half-white);
-  /*backdrop-filter: blur(0.1rem);*/
   box-shadow: var(--shadow);
+}
+.windowlike {
+  background: var(--half-white);
+}
+.glasswindow {
+  background: #fff3;
+  backdrop-filter: blur(0.1rem);
 }
 .invwindow {
   padding: 0;
-  border: var(--border-width) solid transparent;
-  margin: var(--default-margin);
-  border-radius: var(--default-border-radius);
+  box-shadow: none;
 }
+
 .invwindow.master-width {
   padding-left: var(--default-padding);
   padding-right: var(--default-padding);
