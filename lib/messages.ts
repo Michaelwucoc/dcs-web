@@ -62,6 +62,8 @@ export const messages = {
         "商品不存在",
     e404_userId:
         "对应id的用户不存在",
+    e404_username:
+        "对应用户名的用户不存在",
 
     e409_regUsername: 
         "用户名已存在",

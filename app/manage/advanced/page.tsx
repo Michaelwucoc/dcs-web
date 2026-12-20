@@ -1,5 +1,6 @@
 import NavigateButton from "@/components/NavigateButton"
 import ManageNavigation from "@/components/ManageNavigation";
+import PasswordResetPanel from "@/components/PasswordResetPanel"
 
 export default function AdvancedManagePage() {
     return (
@@ -10,6 +11,7 @@ export default function AdvancedManagePage() {
                 <NavigateButton href="/manage/advanced/bots" buttonText="Bot 设置" />
                 <NavigateButton href="/manage/advanced/goods" buttonText="商品设置" />
             </div>
+            <PasswordResetPanel />
         </main>
     );
 }
