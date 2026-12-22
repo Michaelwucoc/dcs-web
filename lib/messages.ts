@@ -26,6 +26,8 @@ export const messages = {
         "输入过长",
     e400_missing:
         "缺少必要参数",
+    e400_file:
+        "上传的文件无效",
     e400_user:
         "用户信息错误",
     e400_captcha:
@@ -67,6 +69,9 @@ export const messages = {
 
     e409_regUsername: 
         "用户名已存在",
+
+    e413_image:
+        "图片太大",
 
     e415_wantJson:
         "给我发JSON",

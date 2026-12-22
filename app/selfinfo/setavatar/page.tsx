@@ -16,7 +16,7 @@ export default async function SetAvatarPage() {
                 <h2>设置头像</h2>
                 <div>
                     当前头像：
-                    <img className="avatar inline" src={`/api/avatar/${user.id}`} alt={user.nickname} />
+                    <img className="avatar inline" src={`/avatar/${user.id}`} alt={user.nickname} />
                 </div>
             </div>
             <SetAvatarPanel avatars={avatars} userId={user.id} />

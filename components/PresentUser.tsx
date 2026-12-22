@@ -28,7 +28,7 @@ export default function PresentUser({ user, visit, booking, manageView, antcpCha
     }
     return (
         <div className="windowlike master-width card-with-avatar">
-            <img className="avatar" src={`/api/avatar/${user.id}`} alt={user.nickname} />
+            <img className="avatar" src={`/avatar/${user.id}`} alt={user.nickname} />
             <div style={{ display: "grid", rowGap: "0rem" }}>
                 <UserOneline user={user} clickable={manageView} />
                 <div className="bipartite">

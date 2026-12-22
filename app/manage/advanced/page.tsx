@@ -10,6 +10,7 @@ export default function AdvancedManagePage() {
             <div className="invwindow master-width generic-vert-grid">
                 <NavigateButton href="/manage/advanced/bots" buttonText="Bot 设置" />
                 <NavigateButton href="/manage/advanced/goods" buttonText="商品设置" />
+                <NavigateButton href="/manage/advanced/pictures" buttonText="图片管理" />
             </div>
             <PasswordResetPanel />
         </main>

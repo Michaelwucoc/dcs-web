@@ -8,7 +8,7 @@ export default function OutstandingUserCard(
 ) {
     return (
         <Link href={`/manage/users/${user.id}`} className="windowlike master-width card-with-avatar">
-            <img src={`/api/avatar/${user.id}`} alt={`${user.nickname} 的头像`} className="avatar" />
+            <img src={`/avatar/${user.id}`} alt={`${user.nickname} 的头像`} className="avatar" />
             <div>
                 <UserOneline user={{...user, role: null, chargeMultiplier: user.chargeMultiplier }} /><br/>
                 上次来店：<span className="info-value">{formatFLTToMinutes(user.enteredAt.getTime())}

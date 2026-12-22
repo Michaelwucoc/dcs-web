@@ -14,7 +14,7 @@ export default async function selfInfoPage() {
             <PlayerNavigation  buttonLogout={false} />
             <div className="card-with-avatar invwindow master-width">
                 <Link href="/selfinfo/setavatar">
-                    <img className="avatar" src={`/api/avatar/${user.id}`} alt={user.nickname} />
+                    <img className="avatar" src={`/avatar/${user.id}`} alt={user.nickname} />
                 </Link>
                 <div>
                     <UserOneline user={user} />
