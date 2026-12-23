@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { calculateCharge } from "@/lib/pricingv2";
 import { LedgerEntryType } from "@/generated/prisma/enums";
-import { updateBalanceCache } from "@/lib/balance";
+import { updateBalanceCache, deductBalance } from "@/lib/balance";
 import { loadCurrentPricingv2 } from "@/lib/load";
 import { getUserPassMultiplier } from "@/lib/users";
 import { messages } from "@/lib/messages";
@@ -101,8 +101,7 @@ export async function completeVisit(userId: number) {
         const userPassMultiplier = await getUserPassMultiplier(userId);
         charge = calculateCharge(visit.enteredAt, leftAt, currentPricing.rater).total * (Math.abs(visit.user.chargeMultiplier) ?? 1) * userPassMultiplier;
 
-        const bonusChange = -Math.min(charge, visit.user.bonusBalance);
-        const cashChange = -(charge + bonusChange);
+        const ledgerEntryId = await deductBalance(tx, userId, charge, "离店扣费", LedgerEntryType.VISIT_CHARGE);
 
         await tx.visit.update({
             where: {
@@ -111,15 +110,7 @@ export async function completeVisit(userId: number) {
             data: {
                 leftAt: leftAt,
                 charge: charge,
-                ledgerEntry: {
-                    create: {
-                        userId: userId,
-                        cashChange: cashChange,
-                        bonusChange: bonusChange,
-                        note: "离店扣费",
-                        type: LedgerEntryType.VISIT_CHARGE
-                    }
-                }
+                ledgerEntryId: ledgerEntryId
             },
         });
     });

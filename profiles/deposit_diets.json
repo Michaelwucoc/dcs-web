@@ -31,6 +31,24 @@
         "availTill": null,
         "stock": null
     },
+    {
+        "name": "测试甲",
+        "cash": 0,
+        "bonus": 100,
+        "bonusExpires": 60000,
+        "availFrom": null,
+        "availTill": null,
+        "stock": null
+    },
+    {
+        "name": "测试乙",
+        "cash": 0,
+        "bonus": 200,
+        "bonusExpires": 120000,
+        "availFrom": null,
+        "availTill": null,
+        "stock": null
+    },
 
     {
         "name": "c30b30",

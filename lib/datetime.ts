@@ -87,3 +87,11 @@ export function greeting(time = Date.now()): string {
         return "晚上好";
     }
 }
+
+export function formatTimeMagnitude(dur: number): string {
+    if (dur < 1000) return `${dur}ms`;
+    if (dur < 60000) return `${(dur / 1000) | 0}s`;
+    if (dur < 3600000) return `${(dur / 60000) | 0}\u0027`;
+    if (dur < 86400000) return `${(dur / 3600000) | 0}h`;
+    return `${(dur / 86400000) | 0}d`;
+}

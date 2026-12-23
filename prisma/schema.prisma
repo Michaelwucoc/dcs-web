@@ -31,12 +31,14 @@ model User {
   coupons       Coupon[]
   bookings      BookingUser[]
   purchases     Purchase[]
+  bonusUnits    BonusUnit[]
 
   role          Role    @default(CUSTOMER)
   chargeMultiplier  Float   @default(1.0) 
   balance       Int     @default(0)
   cashBalance   Int     @default(0)
   bonusBalance  Int     @default(0)
+  expiringBalance Int @default(0)
 }
 
 model Session {
@@ -102,6 +104,8 @@ model Deposit {
 
   paymentOrderId    Int? @unique
   user            User @relation(fields: [userId], references: [id])
+  bonusUnitId Int? @unique
+  bonusUnit BonusUnit? @relation(fields: [bonusUnitId], references: [id])
 }
 
 model PaymentOrder {
@@ -217,4 +221,15 @@ model Picture {
   name String @unique
   uploadedBy Int
   createdAt DateTime @default(now())
+}
+
+model BonusUnit {
+  id Int @id @default(autoincrement())
+  userId Int
+  user User @relation(fields: [userId], references: [id])
+  origAmount Int
+  remAmount Int
+  createdAt DateTime @default(now())
+  expires DateTime
+  deposit Deposit?
 }

@@ -1,9 +1,10 @@
 "use client";
 import { formatMoneyFen } from "@/lib/money"
 import { useState } from "react";
-import { toFLTStamp } from "@/lib/datetime"
+import { formatTimeMagnitude } from "@/lib/datetime"
 import { formatFLTToMinutes } from "@/lib/datetime"
 import { useRouter } from "next/navigation";
+import DatetimeSelect from "@/components/DatetimeSelect";
 
 export default function DepositDietsPanel({
     userId,
@@ -18,14 +19,14 @@ export default function DepositDietsPanel({
         cash: number;
         bonus: number;
         remaining: number | null;
+        bonusExpires?: number;
     }[],
     manual: boolean;
 }) {
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
-    // precompute date part as default for manual timestamp input
     const now = new Date();
-    const todayString = toFLTStamp(now.getTime()).slice(0, 8);
+    const [timestamp, SetTimestamp] = useState(now);
 
     async function handleManualDepositSubmit({ userId, dietName, manualTimeStamp } : { userId: number, dietName: string, manualTimeStamp: string }) {
         const response = await fetch('/api/manualDeposit', {
@@ -76,23 +77,25 @@ export default function DepositDietsPanel({
                             value={diet.name}
                             disabled={diet.availFrom !== null && new Date(diet.availFrom) > now || diet.availTill !== null && new Date(diet.availTill) < now}
                         />
-                        <p>充 <b>{formatMoneyFen(diet.cash, false)}</b> 赠 <b>{formatMoneyFen(diet.bonus, false)}</b> </p>                        
-                        <p>{diet.availTill ? `${formatFLTToMinutes((new Date(diet.availTill)).getTime())} 下架` : "常驻" }</p>
-                        <p>{diet.remaining !== null ? ` 剩 ${diet.remaining} 次` : ""}</p>
+                        <p>充 <b>{formatMoneyFen(diet.cash, false)} </b>
+                        赠 <b>{formatMoneyFen(diet.bonus, false)}</b><br/>
+                        { diet.bonusExpires ? `有效期 ${formatTimeMagnitude(diet.bonusExpires)}` : "不限时" }<br/>
+                        { diet.availTill ? `${formatFLTToMinutes((new Date(diet.availTill)).getTime())} 下架` : "常驻" }<br/>
+                        剩 <b>{diet.remaining || '\u221e'}</b> 次</p>
                         </label>
                     ))}
                 </div>
                 { manual ?
-                    <div className="bipartite">
-                        <label><span className="info-label">到账时间戳</span>（请补全分钟）：<br/>
-                        <input type="text" inputMode="numeric" className="info-input" defaultValue={todayString} /></label>
+                    <div>
+                        <label>到账时间戳</label><br />
+                        <DatetimeSelect defaultValue={timestamp.getTime()} onChange={(value) => SetTimestamp(value)} />
                         <button className="Button" onClick={() => {
                             const selectedDiet = (document.querySelector('input[name="deposit-diet"]:checked') as HTMLInputElement)?.value;
-                            const manualTimeStamp = (document.querySelector('input.info-input') as HTMLInputElement)?.value;
+                            const manualTimeStamp = timestamp.toISOString();
                             if (selectedDiet && manualTimeStamp) {
                                 handleManualDepositSubmit({ userId, dietName: selectedDiet, manualTimeStamp });
                             }
-                        }}>提交</button>
+                        } }>提交</button>
                     </div>
                 :
                     <div className="bipartite">
