@@ -110,9 +110,18 @@ export async function completeVisit(userId: number) {
             data: {
                 leftAt: leftAt,
                 charge: charge,
-                ledgerEntryId: ledgerEntryId
             },
         });
+        if (ledgerEntryId) {
+            await tx.ledger.update({
+                where: {
+                    id: ledgerEntryId
+                },
+                data: {
+                    visitId: visit.id
+                }
+            })
+        }
     });
     await updateBalanceCache(userId);
     const inVenueCount = await getInVenueCount();

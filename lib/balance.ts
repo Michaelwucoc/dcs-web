@@ -53,14 +53,6 @@ export async function updateBalanceCache(userId: number) {
             remAmount: true,
         },
     })
-    console.log({
-        cash: cash._sum.cashChange,
-        cashType: typeof cash._sum.cashChange,
-        bonusNonexp: bonusNonexp._sum.bonusChange,
-        bonusNonexpType: typeof bonusNonexp._sum.bonusChange,
-        expiring: expiring._sum.remAmount,
-        expiringType: typeof expiring._sum.remAmount,
-    });
     const cashVal = cash._sum.cashChange ?? 0;
     const bonusNonexpVal = bonusNonexp._sum.bonusChange ?? 0;
     const expiringVal = expiring._sum.remAmount ?? 0;
@@ -70,7 +62,6 @@ export async function updateBalanceCache(userId: number) {
         expiringBalance: expiringVal,
         balance: cashVal + bonusNonexpVal + expiringVal,
     };
-    console.log('Sending to prisma.user.update:', data);
     await prisma.user.update({
         where: { id: userId },
         data: data
