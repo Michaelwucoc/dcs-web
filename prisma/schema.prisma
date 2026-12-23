@@ -126,6 +126,7 @@ model PaymentOrder {
   payDirection String?
   bill          String?
   amountWcms    String?
+  signature String?
 }
 
 model Coupon {

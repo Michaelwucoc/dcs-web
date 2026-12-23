@@ -26,6 +26,11 @@ export async function POST(request: Request) {
         if (order.status === 'PAID') {
             return Response.json({ success: false });
         }
+        const notifySignature = formData.get("sign") as string;
+        if (!notifySignature)
+            return Response.json({ success: false });
+        if (notifySignature !== order.signature)
+            return Response.json({ success: false });
         const { purpose, goodsName } = order;
         await prisma.$transaction(async (tx) => {
             await tx.paymentOrder.update({

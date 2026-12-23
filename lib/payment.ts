@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { randomBytes } from "@/lib/base260";
 import crypto from "crypto";
 
-function makeSign(
+export function makeSign(
     params: Record<string, string>
 ) {
     const signingString = Object.entries(params)
@@ -54,13 +54,19 @@ export async function initiatePayment({ userId, amount, purpose, bank, goodsName
         device: "mobile",
         return_url: returnUrl,
     }
+    const signature = makeSign(params);
     const response = await fetch("https://pay.rliyun.cn/xpay/epay/mapi.php", {
         method: "POST",
         body: JSON.stringify({
             ...params,
-            sign: makeSign(params),
+            sign: signature,
+            sign_type: "MD5"
         })
     })
+    await prisma.paymentOrder.update({
+        where: { orderNo },
+        data: { signature }
+    });
     const result = await response.json();
     if (result.code === 1) {
         if (result.payurl) {
