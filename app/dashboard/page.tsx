@@ -14,6 +14,7 @@ import PlayerNavigation from "@/components/PlayerNavigation";
 import UserPricingSummary from "@/components/UserPricingSummary";
 import PassLiteCard from "@/components/pass/PassLiteCard";
 import { calculateCharge } from "@/lib/pricingv2";
+import { getBalance } from "@/lib/balance";
 
 export default async function Dashboard() {
     const now = new Date().getTime();
@@ -22,6 +23,7 @@ export default async function Dashboard() {
     const admissionBalance = currentPricing?.admissionBalance ?? 0;
     const user = await requireUserOrRedirect();
     const userPass = await getUserPass(user.id);
+    const balance = await getBalance(user.id);
     const recent30dSpent = await getUserTotalSpent(user.id, new Date(Date.now() - 30 * 24 * 60 * 60 * 1000), new Date());
 
     const timeString = formatFLTToMinutes(now, false);
@@ -52,15 +54,15 @@ export default async function Dashboard() {
             <div className="master-width windowlike" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", columnGap: "1rem" }}>
                 <div>
                     总余额<br/>
-                    <div className="nulldiv" style={{ display: "flex", justifyContent: "right" }}><span className={user.balance >= admissionBalance ? "info-value" : "money-owe"}>{formatMoneyFen(user.balance ?? 0)}</span></div>
+                    <div className="nulldiv" style={{ display: "flex", justifyContent: "right" }}><span className={balance.total >= admissionBalance ? "info-value" : "money-owe"}>{formatMoneyFen(balance.total ?? 0)}</span></div>
                 </div>
                 <div>
                     现金<br/>
-                    <div className="nulldiv" style={{ display: "flex", justifyContent: "right" }}><span className="info-value">{formatMoneyFen(user.cashBalance ?? 0)}</span></div>
+                    <div className="nulldiv" style={{ display: "flex", justifyContent: "right" }}><span className="info-value">{formatMoneyFen(balance.cash ?? 0)}</span></div>
                 </div>
                 <div>
                     赠点<br/>
-                    <div className="nulldiv" style={{ display: "flex", justifyContent: "right" }}><span className="info-value">{formatMoneyFen(user.bonusBalance ?? 0)}</span></div>
+                    <div className="nulldiv" style={{ display: "flex", justifyContent: "right" }}><span className="info-value">{formatMoneyFen(balance.bonus ?? 0)}</span></div>
                 </div>
                 <div>
                     30d 消费<br/>

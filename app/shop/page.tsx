@@ -1,5 +1,6 @@
 import PlayerNavigation from "@/components/PlayerNavigation"
 import { loadGoods } from "@/lib/load";
+import { getBalance } from "@/lib/balance";
 import GoodsCard from "@/components/GoodsCard";
 import { requireUserOrRedirect } from "@/lib/auth";
 import { formatMoneyFen } from "@/lib/money";
@@ -7,6 +8,7 @@ import NavigateButton from "@/components/NavigateButton";
 
 export default async function ShopPage() {
     const user = await requireUserOrRedirect();
+    const balance = await getBalance(user.id);
     return (
         <main>
         <PlayerNavigation buttonLogout={true} />
@@ -17,11 +19,11 @@ export default async function ShopPage() {
         </div>
         
         <div className="master-width windowlike">
-            <p>只能使用现金余额购买。当前余额：<span className="info-value">{formatMoneyFen(user.cashBalance)}</span></p>
+            <p>只能使用现金余额购买。当前余额：<span className="info-value">{formatMoneyFen(balance.cash)}</span></p>
         </div>
         <div className="goods-grid">
             {loadGoods().map(goods => (
-                <GoodsCard key={goods.name} name={goods.name} dispName={goods.dispName} price={goods.price} userCashBalance={user.cashBalance} />
+                <GoodsCard key={goods.name} name={goods.name} dispName={goods.dispName} price={goods.price} userCashBalance={balance.cash} />
             ))}
         </div>
         </main>

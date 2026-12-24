@@ -35,10 +35,12 @@ model User {
 
   role          Role    @default(CUSTOMER)
   chargeMultiplier  Float   @default(1.0) 
+
   balance       Int     @default(0)
   cashBalance   Int     @default(0)
   bonusBalance  Int     @default(0)
   expiringBalance Int @default(0)
+  balanceCacheStales   DateTime?
 }
 
 model Session {

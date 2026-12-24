@@ -48,25 +48,111 @@ export async function updateBalanceCache(userId: number) {
     const expiring = await prisma.bonusUnit.aggregate({
         where: { 
             userId: userId,
-            expires: { gt: new Date() } },
+            expires: { gt: new Date() },
+            remAmount: { gt: 0 },
+        },
         _sum: {
             remAmount: true,
         },
-    })
-    const cashVal = cash._sum.cashChange ?? 0;
-    const bonusNonexpVal = bonusNonexp._sum.bonusChange ?? 0;
-    const expiringVal = expiring._sum.remAmount ?? 0;
-    const data = {
-        cashBalance: cashVal,
-        bonusBalance: bonusNonexpVal + expiringVal,
-        expiringBalance: expiringVal,
-        balance: cashVal + bonusNonexpVal + expiringVal,
-    };
+    });
+    const soonestExpiring = await prisma.bonusUnit.findFirst({
+        where: {
+            userId: userId,
+            expires: { gt: new Date() },
+            remAmount: { gt: 0 },
+        },
+        orderBy: {
+            expires: 'asc'
+        }
+    });
     await prisma.user.update({
         where: { id: userId },
-        data: data
+        data: {
+            cashBalance: cash._sum.cashChange ?? 0,
+            bonusBalance: (bonusNonexp._sum.bonusChange ?? 0) + (expiring._sum.remAmount ?? 0),
+            expiringBalance: expiring._sum.remAmount ?? 0,
+            balance: (cash._sum.cashChange ?? 0) + (bonusNonexp._sum.bonusChange ?? 0) + (expiring._sum.remAmount ?? 0),
+            balanceCacheStales: soonestExpiring?.expires ?? null
+        }
     });
 }
+
+export async function getBalance(userId: number): Promise<{
+    cash: number,
+    bonus: number,
+    bonusNonexp: number,
+    permanent: number,
+    expiring: number,
+    total: number,
+}> {
+    const user = await prisma.user.findUnique({
+        where: { id: userId }
+    });
+    if (!user)
+        throw new Error("User not found");
+    if (user.balanceCacheStales && user.balanceCacheStales < new Date())
+        await updateBalanceCache(userId);
+    const refreshedUser = await prisma.user.findUnique({
+        where: { id: userId }
+    });
+    if (!refreshedUser)
+        throw new Error("User not found");
+    return {
+        cash: refreshedUser.cashBalance,
+        bonus: refreshedUser.bonusBalance,
+        bonusNonexp: refreshedUser.bonusBalance - refreshedUser.expiringBalance,
+        permanent: refreshedUser.balance - refreshedUser.expiringBalance,
+        expiring: refreshedUser.expiringBalance,
+        total: refreshedUser.balance,
+    };
+}
+
+export async function getFutureBalance(userId: number, futureDate: Date): Promise<{
+    cash: number,
+    bonus: number,
+    bonusNonexp: number,
+    permanent: number,
+    expiring: number,
+    total: number,
+}> {
+    const user = await prisma.user.findUnique({
+        where: { id: userId }
+    });
+    if (!user) {
+        throw new Error("User not found");
+    }
+    const cash = await prisma.ledger.aggregate({
+        where: { userId: userId },
+        _sum: {
+            cashChange: true,
+        },
+    });
+    const bonusNonexp = await prisma.ledger.aggregate({
+        where: { userId: userId },
+        _sum: {
+            bonusChange: true,
+        },
+    });
+    const expiring = await prisma.bonusUnit.aggregate({
+        where: { 
+            userId: userId,
+            expires: { gt: futureDate },
+            remAmount: { gt: 0 },
+        },
+        _sum: {
+            remAmount: true,
+        },
+    });
+    return {
+        cash: cash._sum.cashChange ?? 0,
+        bonus: (bonusNonexp._sum.bonusChange ?? 0) + (expiring._sum.remAmount ?? 0),
+        permanent: (cash._sum.cashChange ?? 0) + (bonusNonexp._sum.bonusChange ?? 0),
+        bonusNonexp: bonusNonexp._sum.bonusChange ?? 0,
+        expiring: expiring._sum.remAmount ?? 0,
+        total: (cash._sum.cashChange ?? 0) + (bonusNonexp._sum.bonusChange ?? 0) + (expiring._sum.remAmount ?? 0)
+    };
+}
+
 
 export async function deductBalance(
     tx: Tx, userId: number, amount: number, note: string, type: LedgerEntryType
@@ -78,6 +164,7 @@ export async function deductBalance(
     if (!user) {
         throw new Error("User not found");
     }
+    const balance = await getBalance(userId);
     const bonusUnits = await tx.bonusUnit.findMany({
         where: {
             userId: userId,
@@ -98,7 +185,7 @@ export async function deductBalance(
         outstanding -= deduct;
     }
     if (outstanding > 0) {
-        const bonusNonexpDeduct = Math.min(user.bonusBalance, outstanding);
+        const bonusNonexpDeduct = Math.min((balance.bonusNonexp), outstanding);
         const cashDeduct = outstanding - bonusNonexpDeduct;
         const ledgerEntry = await tx.ledger.create({
             data: {

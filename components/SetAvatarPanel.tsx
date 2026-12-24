@@ -33,12 +33,12 @@ export default function SetAvatarPanel({ userId, avatars } : { userId: number, a
         <div className="avatarPanel windowlike">
             <div className="avatar-selection">
                 <div onClick={() => { setAvatar(null); setSelectedAvatar(null); }}>
-                    <img src={`/avatars/default.webp`} alt="不设置" />
+                    <img src={`${process.env.IMG_SUPPLY_PATH}/avatars/default.webp`} alt="不设置" />
                     {error && selectedAvatar === null ? <p className="error label">{error}</p> : message && selectedAvatar === null ? <p className="success label">{message}</p> : <p className="label">沿用QQ头像</p>}
                 </div>
                 {avatars.map((avatar) => (
                     <div key={avatar.filename} onClick={() => { setAvatar(avatar.filename); setSelectedAvatar(avatar.filename); }}>
-                        <img src={`/avatars/${avatar.filename}`} alt={avatar.desc} />
+                        <img src={`${process.env.IMG_SUPPLY_PATH}/avatars/${avatar.filename}`} alt={avatar.desc} />
                         {error && selectedAvatar === avatar.filename ? <p className="error label">{error}</p> : message && selectedAvatar === avatar.filename ? <p className="success label">{message}</p> : <p className="label">{avatar.desc}</p>}
                     </div>
                 ))}

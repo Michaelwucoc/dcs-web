@@ -3,7 +3,7 @@ import { messages } from "@/lib/messages";
 import { loadGoods } from "@/lib/load";
 import { prisma } from "@/lib/prisma";
 import { LedgerEntryType } from "@/generated/prisma/enums";
-import { updateBalanceCache } from "@/lib/balance";
+import { getBalance, updateBalanceCache } from "@/lib/balance";
 
 export async function POST(request: Request) {
     const { goodsName, amount } = await request.json();
@@ -12,12 +12,13 @@ export async function POST(request: Request) {
         return Response.json({ error: messages.e401 }, { status: 401 });
     }
     const userId = currentUser.id;
+    const balance = await getBalance(userId);
     const goods = loadGoods().find(g => g.name === goodsName);
     if (!goods) {
         return Response.json({ error: messages.e404_goods }, { status: 404 });
     }
     const total = Math.abs(goods.price * amount);
-    if (currentUser.cashBalance < total) {
+    if (balance.cash < total) {
         return Response.json({ error: messages.e402_notEnoughCash }, { status: 402 });
     }
     await prisma.$transaction(async (tx) => {
