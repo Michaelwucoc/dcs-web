@@ -16,7 +16,10 @@ export default function RootLayout({
             lang="zh-CN"
             className={`${latinFont.variable} ${codeFont.variable}`}
         >
-            <body className="min-h-full flex flex-col">{children}</body>
+            <head>
+                <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+            </head>
+            <body className="min-h-full flex flex-col"><div className="bg" />{children}</body>
         </html>
     );
 }

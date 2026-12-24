@@ -38,15 +38,53 @@
 
   color-scheme: only light;
 
-  font-size: min(calc(100vw / 30), 16px);
+  font-size: max(calc(min(100vw, 62.5dvh) / 30), 12px);
 }
 
-body {
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100lvh;
+
   color: var(--graphite);
   font-family:
     var(--font-latin),
     sans-serif;
 }
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30rem;
+  height: 100lvh;
+  z-index: -1;
+  background-image:
+    linear-gradient(to bottom, var(--half-white), transparent, transparent, transparent, var(--half-white)),
+    url("/images/bg.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+main {
+  position: relative;
+  width: 30rem;
+  min-height: 100lvh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;  
+  margin-inline: auto;
+}
+
 input,
 textarea,
 select,
@@ -59,22 +97,6 @@ h2 { font-size: 2.0rem; font-weight: bold;    margin: 0; text-align: center; }
 h3 { font-size: 1.6rem; font-weight: bold;    margin: 0; text-align: center; }
 h4 { font-size: 1.6rem; font-weight: normal;  margin: 0; text-align: center; }
 h5 { font-size: 1.25rem; font-weight: bold; margin: 0; text-align: center; }
-
-main {
-  position: relative;
-  
-  width: 30rem;
-  min-height: max(48rem, 100vh);
-  background: linear-gradient(to bottom, var(--half-white), transparent, transparent, transparent, var(--half-white)), url("/images/bg.png") center / cover no-repeat;
-  
-  display: flex;
-  flex-direction: column;
-  align-self: center;
-  align-items: center;
-  justify-content: flex-start;
-  text-align: left;  
-  margin-inline: auto;
-}
 
 button, .Button, .Button-inline {
   font-weight: bold;
