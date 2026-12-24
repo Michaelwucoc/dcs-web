@@ -5,14 +5,21 @@ import { bytesToBase260 } from "@/lib/base260";
 import crypto from "crypto";
 import { updateBalanceCache } from "@/lib/balance";
 import path from "path";
+import { makeSign } from '@/lib/payment';
 
 const depositDiets = JSON.parse(fs.readFileSync(path.join(process.cwd(), "profiles", "deposit_diets.json"), "utf-8"));
 
 export async function POST(request: Request) {
     const formData = await request.formData();
+    const params: Record<string, string> = {};
+    for (const [key, value] of formData.entries()) {
+        if (typeof value !== "string") {
+            return Response.json({ success: false }, { status: 422 });
+        }
+        params[key] = value;
+    }
     const trade_status = formData.get("trade_status");
     const out_trade_no = (formData.get("out_trade_no") as string);
-    const name = formData.get("name");
     
     if (trade_status === "TRADE_SUCCESS") {
         const order = await prisma.paymentOrder.findUnique({
@@ -21,16 +28,16 @@ export async function POST(request: Request) {
             }
         });
         if (!order) {
-            return Response.json({ success: false });
+            return Response.json({ success: false }, { status: 404 });
         }
         if (order.status === 'PAID') {
-            return Response.json({ success: false });
+            return Response.json({ success: false }, { status: 400 });
         }
         const notifySignature = formData.get("sign") as string;
-        if (!notifySignature)
-            return Response.json({ success: false });
-        if (notifySignature !== order.signature)
-            return Response.json({ success: false });
+        const expectedSignature = makeSign(params);
+        if (notifySignature !== expectedSignature) {
+            return Response.json({ success: false }, { status: 401 });
+        }
         const { purpose, goodsName } = order;
         await prisma.$transaction(async (tx) => {
             await tx.paymentOrder.update({
@@ -76,5 +83,5 @@ export async function POST(request: Request) {
         await updateBalanceCache(order.userId);
         return Response.json({ success: true });
     }
-    return Response.json({ success: false });
+    return Response.json({ success: false }, { status: 400 });
 }
