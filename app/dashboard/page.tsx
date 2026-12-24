@@ -44,7 +44,7 @@ export default async function Dashboard() {
     return (
         <main>
             <PlayerNavigation  buttonLogout={true} />
-            <div className="master-width invwindow split" style={{ marginBottom: "0rem", paddingBottom: "0rem" }} >
+            <div className="master-width glasswindow split" >
                 <span>{greeting()}，{displayName}</span>
                 <span className="info-value bear-right">{timeString}</span>
             </div>

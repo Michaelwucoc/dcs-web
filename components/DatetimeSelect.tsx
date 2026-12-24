@@ -53,7 +53,7 @@ export default function DatetimeSelect({
             ctx.fillStyle = '#fff';
             ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
-            ctx.fillStyle = '#78c';
+            ctx.fillStyle = '#e63';
             const mainY = sideFontSize+fontSize*baselineOffset;
             ctx.fillText(datetime.year.toString().padStart(4, '0'), 0, mainY);
             ctx.fillText(datetime.month.toString().padStart(2, '\u2007'), fontSize*3.4, mainY);
