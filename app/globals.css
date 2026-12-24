@@ -133,7 +133,7 @@ button, .Button {
 .escape2  { background-color: rgb(from var(--color-back) r g b / 0.6);    color: var(--color-action); }
 
 .primary  { background-color: rgb(from var(--color-prime) r g b / 0.6);     color: white; }
-.disabled { background-color: rgb(from var(--color-disabled) r g b / 0.8);  color: white; cursor: not-allowed; box-shadow: inset var(--button-shadow); }
+.button.disabled { background-color: rgb(from var(--color-disabled) r g b / 0.8);  color: white; cursor: not-allowed; box-shadow: inset var(--button-shadow); }
 .danger   { background-color: rgb(from var(--color-error) r g b / 0.6);     color: white; }
 .accept   { color: var(--color-success); }
 .decline  { color: var(--color-error); }
@@ -244,17 +244,14 @@ textarea {
 .radio-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding-top: var(--default-padding);
-  padding-left: var(--default-padding);
-  padding-right: var(--default-padding);
-  padding-bottom: 0;
+  align-items: flex-start;
+  padding: var(--default-padding);
   border: var(--border-width) solid var(--color-action);
   border-radius: 0;
   cursor: pointer;
 
   color: var(--color-action);
+  line-break: loose;
 }
 
 .radio-card:has(input:checked) {
@@ -485,7 +482,7 @@ ul {
   list-style: disc;
   padding-left: 1rem;
 }
-li.disabled {
+.disabled {
   background-color: inherit;
   color: var(--color-disabled2);
 }

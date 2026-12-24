@@ -32,22 +32,49 @@
         "stock": null
     },
     {
-        "name": "测试甲",
-        "cash": 0,
-        "bonus": 100,
-        "bonusExpires": 60000,
-        "availFrom": null,
-        "availTill": null,
-        "stock": null
+        "name": "c30b3T",
+        "cash": 3000,
+        "bonus": 300,
+        "bonusExpires": 7.776e9,
+        "availFrom": "2026-12-24T20:00:00+08:00",
+        "availTill": "2027-01-03T20:00:00+08:00",
+        "stock": 1
     },
     {
-        "name": "测试乙",
-        "cash": 0,
-        "bonus": 200,
-        "bonusExpires": 120000,
-        "availFrom": null,
-        "availTill": null,
-        "stock": null
+        "name": "c100b20T",
+        "cash": 10000,
+        "bonus": 2000,
+        "bonusExpires": 7.776e9,
+        "availFrom": "2026-12-24T20:00:00+08:00",
+        "availTill": "2027-01-03T20:00:00+08:00",
+        "stock": 1
+    },
+    {
+        "name": "c200b45T",
+        "cash": 20000,
+        "bonus": 4500,
+        "bonusExpires": 7.776e9,
+        "availFrom": "2026-12-24T20:00:00+08:00",
+        "availTill": "2027-01-03T20:00:00+08:00",
+        "stock": 1
+    },
+    {
+        "name": "c300b80T",
+        "cash": 30000,
+        "bonus": 8000,
+        "bonusExpires": 7.776e9,
+        "availFrom": "2026-12-24T20:00:00+08:00",
+        "availTill": "2027-01-03T20:00:00+08:00",
+        "stock": 1
+    },
+    {
+        "name": "c1000b300T",
+        "cash": 100000,
+        "bonus": 30000,
+        "bonusExpires": 7.776e9,
+        "availFrom": "2026-12-24T20:00:00+08:00",
+        "availTill": "2027-01-03T20:00:00+08:00",
+        "stock": 1
     },
 
     {

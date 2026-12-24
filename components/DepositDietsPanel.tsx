@@ -68,7 +68,7 @@ export default function DepositDietsPanel({
         <div className="windowlike master-width">
             { manual ? <h3>手动定额充值</h3> : <h3>充值套餐</h3> }
             <div className="generic-vert-grid">
-                <div className="bipartite">
+                <div className="tripartite">
                     {diets.map((diet) => (
                         <label className="radio-card" key={diet.name}>
                         <input
@@ -77,11 +77,11 @@ export default function DepositDietsPanel({
                             value={diet.name}
                             disabled={diet.availFrom !== null && new Date(diet.availFrom) > now || diet.availTill !== null && new Date(diet.availTill) < now}
                         />
-                        <p>充 <b>{formatMoneyFen(diet.cash, false)} </b>
+                        <p>充 <b>{formatMoneyFen(diet.cash, false)} </b><br/>
                         赠 <b>{formatMoneyFen(diet.bonus, false)}</b><br/>
-                        { diet.bonusExpires ? `有效期 ${formatTimeMagnitude(diet.bonusExpires)}` : "不限时" }<br/>
-                        { diet.availTill ? `${formatFLTToMinutes((new Date(diet.availTill)).getTime())} 下架` : "常驻" }<br/>
-                        剩 <b>{diet.remaining || '\u221e'}</b> 次</p>
+                        { diet.bonusExpires ? <>有效期 <b>{formatTimeMagnitude(diet.bonusExpires)}</b></> : <span className="disabled">不限时</span> }<br/>
+                        { diet.availTill ? <><b>{formatTimeMagnitude(new Date(diet.availTill).getTime() - now.getTime())}</b> 后下架</> : <span className="disabled">常驻</span> }<br/>
+                        <span className={diet.remaining ? "" : "disabled"}>剩 <b>{diet.remaining || '\u221e'}</b> 次</span></p>
                         </label>
                     ))}
                 </div>
