@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     const buffer = await sharp(await file.arrayBuffer()).webp().toBuffer();
     const hash = createHash('md5').update(buffer).digest('hex');
     const realFilename = `uploads/${hash}.webp`;
-    await writeFile(path.join(process.env.IMG_UPLOAD_PATH || './public', realFilename), buffer);
+    await writeFile(path.join(process.env.IMG_INTERN_PATH || './public', realFilename), buffer);
     await prisma.picture.create({
         data: {
             filename: realFilename,

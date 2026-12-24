@@ -5,7 +5,7 @@ import PlayerNavigation from "@/components/PlayerNavigation";
 import path from "path";
 
 export default async function SetAvatarPage() {
-    const avatars = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/avatars/avatars.json"), "utf-8"));
+    const avatars = JSON.parse(fs.readFileSync(path.join(process.env.IMG_INTERN_PATH!, "avatars/avatars.json"), "utf-8"));
     const user = await requireUserOrRedirect();
     
     return (

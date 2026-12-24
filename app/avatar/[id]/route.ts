@@ -16,7 +16,7 @@ export async function GET(
         return new Response(null, {
             status: 302,
             headers: {
-                Location: `/avatars/default.webp`,
+                Location: `${process.env.IMG_SUPPLY_PATH}/avatars/default.webp`,
             },
         });
     }
@@ -24,7 +24,7 @@ export async function GET(
         return new Response(null, {
             status: 302,
             headers: {
-                Location: `/avatars/${user.avatar}`,
+                Location: `${process.env.IMG_SUPPLY_PATH}/avatars/${user.avatar}`,
             },
         });
     }
@@ -36,7 +36,7 @@ export async function GET(
     return new Response(null, {
         status: 302,
         headers: {
-            Location: `/avatars/default.webp`,
+            Location: `${process.env.IMG_SUPPLY_PATH}/avatars/default.webp`,
         },
     });
 }
