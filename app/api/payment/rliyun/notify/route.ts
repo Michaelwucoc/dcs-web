@@ -50,12 +50,13 @@ export async function POST(request: Request) {
                 }
             });
             if (purpose === 'DEPOSIT') {
-                const { cash, bonus } = depositDiets.find((diet: { name: string; cash: number; bonus: number }) => diet.name === goodsName) || {};
+                const { cash, bonus, bonusExpires } = depositDiets.find((diet: { name: string; cash: number; bonus: number; bonusExpires?: number }) => diet.name === goodsName) || {};
                 await tx.ledger.create({
                     data: {
                         userId: order.userId,
                         cashChange: cash || 0,
-                        bonusChange: bonus || 0,
+                        // 限时赠点记在 BonusUnit 里，不记入永久赠点
+                        bonusChange: bonusExpires ? 0 : bonus || 0,
                         type: 'DEPOSIT' as LedgerEntryType,
                         note: `充值: ${goodsName}`,
                         paymentOrderId: order.id,
@@ -69,6 +70,16 @@ export async function POST(request: Request) {
                         }
                     }
                 });
+                if (bonusExpires) {
+                    await tx.bonusUnit.create({
+                        data: {
+                            userId: order.userId,
+                            origAmount: bonus,
+                            remAmount: bonus,
+                            expires: new Date(Date.now() + bonusExpires)
+                        }
+                    });
+                }
             } else {
                 await tx.coupon.create({
                     data: {
