@@ -24,7 +24,7 @@
   --color-alipay: #17f;
   --color-wechat: #1a1;
   accent-color: var(--cnt-orange);
-  --half-white: rgba(255, 255, 255, 0.6);
+  --half-white: #fff9;
   --color-shadow: #2224;
 
   --shadow: 0.08rem 0.125rem var(--color-shadow);
@@ -42,7 +42,6 @@
 }
 
 body {
-  background: var(--background);
   color: var(--graphite);
   font-family:
     var(--font-latin),
@@ -66,8 +65,8 @@ main {
   
   width: 30rem;
   min-height: max(48rem, 100vh);
-  background: url("/images/bg.png") center / cover no-repeat;
-
+  background: linear-gradient(to bottom, var(--half-white), transparent, transparent, transparent, var(--half-white)), url("/images/bg.png") center / cover no-repeat;
+  
   display: flex;
   flex-direction: column;
   align-self: center;
@@ -88,7 +87,7 @@ button, .Button, .Button-inline {
   display: flex;
   cursor: pointer;
   box-shadow: var(--button-shadow);
-  border: var(--border-width) solid transparent;
+  /* border: var(--border-width) solid transparent; */
 
   /* Color also applies for action1, the default button type */
   background-color: #fff3;
@@ -106,13 +105,13 @@ button, .Button {
   padding: 0;
 }
 
-.prepare  { border: var(--cnt-blue1); background-color: var(--color-disabled); color: white; cursor: not-allowed; box-shadow: none; }
+.prepare  { background-color: var(--color-disabled); color: white; cursor: not-allowed; box-shadow: inset var(--button-shadow); }
 .action2  { background-color: rgb(from var(--color-action) r g b / 0.6);    color: var(--color-back); }
 .escape   { background-color: rgb(from var(--color-back) r g b / 0.6); color: var(--color-prime); }
 .escape2  { background-color: rgb(from var(--color-back) r g b / 0.6);    color: var(--color-action); }
 
 .primary  { background-color: rgb(from var(--color-prime) r g b / 0.6);     color: white; }
-.disabled { background-color: rgb(from var(--color-disabled) r g b / 0.8);  color: white; cursor: not-allowed; box-shadow: none; }
+.disabled { background-color: rgb(from var(--color-disabled) r g b / 0.8);  color: white; cursor: not-allowed; box-shadow: inset var(--button-shadow); }
 .danger   { background-color: rgb(from var(--color-error) r g b / 0.6);     color: white; }
 .accept   { color: var(--color-success); }
 .decline  { color: var(--color-error); }
